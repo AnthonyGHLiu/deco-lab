@@ -101,5 +101,13 @@
     },
     syncLang(next) { lang = next; renderNav(); },
     init() { applyText(); renderNav(); },
+    ago(iso) {
+      if (!iso) return '—';
+      const minutes = Math.round((new Date(iso) - Date.now()) / 60000);
+      const rtf = new Intl.RelativeTimeFormat(lang === 'zh' ? 'zh-CN' : 'en', { numeric: 'auto' });
+      if (Math.abs(minutes) < 60) return rtf.format(minutes, 'minute');
+      if (Math.abs(minutes) < 60 * 48) return rtf.format(Math.round(minutes / 60), 'hour');
+      return rtf.format(Math.round(minutes / 1440), 'day');
+    },
   };
 })();
