@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas planning · Dive Atlas</title>
+<link rel="stylesheet" href="../../assets/nav.css?v=20261126-2">
+<link rel="stylesheet" href="../../assets/site.css?v=20261126-2">
+<link rel="stylesheet" href="gas.css?v=20261126-2">
+</head>
+<body data-page="gas">
+<nav class="site-nav" id="siteNav"></nav>
+
+<header class="page-head">
+  <div class="eyebrow" data-t="gpEyebrow">技术潜水工具箱</div>
+  <h1 data-t="gpTitle">气量规划</h1>
+  <p class="lead" data-t="gpLead"></p>
+  <div class="safety-note" data-t="gpSafety"></div>
+</header>
+
+<main class="shell">
+  <section class="panel plan-source">
+    <div>
+      <div class="kicker" data-t="gpPlanKicker">潜水计划</div>
+      <div class="plan-summary" id="planSummary"></div>
+      <div class="small muted" id="planOrigin"></div>
+    </div>
+    <a class="btn btn-ghost" href="../../deco/" data-t="gpEditPlan">在减压计划器中修改 →</a>
+  </section>
+
+  <div class="gp-layout">
+    <section class="panel gp-settings">
+      <h2 data-t="gpSettings">耗气率与规则</h2>
+      <label><span data-t="gpBottomRmv">底部耗气率（RMV）</span><input id="bottomRmv" type="number" min="5" max="60" step="1"><span class="unit">L/min</span></label>
+      <label><span data-t="gpDecoRmv">减压阶段耗气率（RMV）</span><input id="decoRmv" type="number" min="5" max="60" step="1"><span class="unit">L/min</span></label>
+      <p class="small muted rmv-hint" data-t="gpRmvHint"></p>
+      <label><span data-t="gpRule">底气储备规则</span><select id="rule">
+        <option value="rockbottom" data-t="gpRuleRb">最低气量（Rock bottom）</option>
+        <option value="thirds" data-t="gpRuleThirds">三分之一规则</option>
+      </select></label>
+      <fieldset id="rbFields">
+        <legend data-t="gpRbLegend">最低气量假设</legend>
+        <label><span data-t="gpTeamRmv">应急耗气率 RMV（两人合计）</span><input id="teamRmv" type="number" min="10" max="120" step="1"><span class="unit">L/min</span></label>
+        <label><span data-t="gpProblem">水底处理问题时间</span><input id="problemMinutes" type="number" min="0" max="10" step="0.5"><span class="unit">min</span></label>
+        <label><span data-t="gpRbAscent">应急上升速度</span><input id="rbAscent" type="number" min="3" max="18" step="1"><span class="unit">m/min</span></label>
+      </fieldset>
+      <label><span data-t="gpDecoReserve">减压气储备</span><input id="decoReserve" type="number" min="0" max="200" step="5"><span class="unit">%</span></label>
+      <p class="small muted" data-t="gpMethod"></p>
+    </section>
+
+    <section class="gp-results">
+      <div class="panel verdict" id="verdict"></div>
+      <div class="gas-cards" id="gasCards"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" data-t="footer"></footer>
+
+<script src="../../assets/site.js?v=20260930-3" data-root="../../"></script>
+<script src="../../deco/deco.js?v=20260930-3"></script>
+<script src="gas.js?v=20260930-3"></script>
+</body>
+</html>
