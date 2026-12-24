@@ -23,7 +23,7 @@
     },
   };
 
-  let lang = 'zh';
+  let lang = 'en';
   try {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'zh' || saved === 'en') lang = saved;

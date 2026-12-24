@@ -202,7 +202,7 @@ const STRINGS = {
   }
 };
 
-let currentLang = 'zh';
+let currentLang = 'en';
 try {
   const saved = localStorage.getItem('diveDecoLang');
   if (saved === 'zh' || saved === 'en') currentLang = saved;
